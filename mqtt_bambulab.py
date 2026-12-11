@@ -16,6 +16,7 @@ from config import (
     EXTERNAL_SPOOL_ID,
     TRACK_LAYER_USAGE,
     CLEAR_ASSIGNMENT_WHEN_EMPTY,
+    CLEAR_ASSIGNMENT_ON_UNMAPPED_TAG,
 )
 from messages import GET_VERSION, PUSH_ALL, AMS_FILAMENT_SETTING
 from spoolman_service import spendFilaments, setActiveTray, fetchSpools, clear_active_spool_for_tray
@@ -501,7 +502,8 @@ def on_message(client, userdata, msg):
               tray["unmapped_bambu_tag"] = tray_uuid
               tray["issue"] = True
               clear_active_spool_for_tray(ams['id'], tray['id'])
-              clear_ams_tray_assignment(ams['id'], tray['id'])
+              if CLEAR_ASSIGNMENT_ON_UNMAPPED_TAG:
+                clear_ams_tray_assignment(ams['id'], tray['id'])
           else:
             log(
                 f"    - [{num2letter(ams['id'])}{tray['id']}]")
