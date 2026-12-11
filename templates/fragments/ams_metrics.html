@@ -1,6 +1,6 @@
 {% macro humidity_display(ams) %}
-  {% if ams.temp != "0.0" %}
-    {% set humidity_level = [ams.humidity|int, 5]|min %}
+  {% if ams.get('temp', "0.0") != "0.0" %}
+    {% set humidity_level = [ams.get('humidity', 0)|int, 5]|min %}
     {% set humidity_level = [humidity_level, 1]|max %}
     {% set fill_pct = humidity_level * 20 %}
     {% set clip_id = 'humidity-clip-' ~ ams.id %}
